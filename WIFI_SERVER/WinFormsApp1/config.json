@@ -1,6 +1,8 @@
 {
-    "pc_wifi_ssid": "MyHomeWiFi",
-    "pc_wifi_password": "mypassword122",
-    "esp_network_name": "karch_eeg_88005553535",
-    "esp_network_password": "12345678"
+  "esp_network_name": "karch_eeg_88005553535",
+  "esp_network_password": "12345678",
+  "pc_wifi_ssid": "MyHomeWiFi",
+  "pc_wifi_password": "mypassword122",
+  "esp1_sta_ip": "192.168.137.43",
+  "esp2_sta_ip": "192.168.137.44"
 }

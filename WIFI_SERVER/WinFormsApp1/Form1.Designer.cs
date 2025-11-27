@@ -2,15 +2,26 @@
 {
     partial class Form1
     {
-        /// <summary>
-        ///  Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
+        private OxyPlot.WindowsForms.PlotView plotView1;
+        private System.Windows.Forms.Label lblStatus;
+        private System.Windows.Forms.Label lblCurrentValue1;
+        private System.Windows.Forms.Label lblCurrentValue2;
+        private System.Windows.Forms.Button btnStart;
+        private System.Windows.Forms.Button btnStop;
+        private System.Windows.Forms.ListBox lstLog;
+        private System.Windows.Forms.Label lblDataCount;
+        private System.Windows.Forms.Label lblMinValue1;
+        private System.Windows.Forms.Label lblMaxValue1;
+        private System.Windows.Forms.Label lblMinValue2;
+        private System.Windows.Forms.Label lblMaxValue2;
+        private System.Windows.Forms.GroupBox groupBox1;
+        private System.Windows.Forms.GroupBox groupBox2;
+        private System.Windows.Forms.Timer timerRender;
+        private System.Windows.Forms.Button btnSendCredentials;
+        private System.Windows.Forms.Button btnFindESP;
+        private System.Windows.Forms.Button btnTestConnection;
 
-        /// <summary>
-        ///  Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -20,20 +31,198 @@
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
-
-        /// <summary>
-        ///  Required method for Designer support - do not modify
-        ///  the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
+            this.plotView1 = new OxyPlot.WindowsForms.PlotView();
+            this.lblStatus = new System.Windows.Forms.Label();
+            this.lblCurrentValue1 = new System.Windows.Forms.Label();
+            this.lblCurrentValue2 = new System.Windows.Forms.Label();
+            this.btnStart = new System.Windows.Forms.Button();
+            this.btnStop = new System.Windows.Forms.Button();
+            this.lstLog = new System.Windows.Forms.ListBox();
+            this.lblDataCount = new System.Windows.Forms.Label();
+            this.lblMinValue1 = new System.Windows.Forms.Label();
+            this.lblMaxValue1 = new System.Windows.Forms.Label();
+            this.lblMinValue2 = new System.Windows.Forms.Label();
+            this.lblMaxValue2 = new System.Windows.Forms.Label();
+            this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.groupBox2 = new System.Windows.Forms.GroupBox();
+            this.timerRender = new System.Windows.Forms.Timer(this.components);
+            this.btnSendCredentials = new System.Windows.Forms.Button();
+            this.btnFindESP = new System.Windows.Forms.Button();
+            this.btnTestConnection = new System.Windows.Forms.Button();
+            this.groupBox1.SuspendLayout();
+            this.groupBox2.SuspendLayout();
+            this.SuspendLayout();
+            this.plotView1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.plotView1.Location = new System.Drawing.Point(12, 40);
+            this.plotView1.Name = "plotView1";
+            this.plotView1.PanCursor = System.Windows.Forms.Cursors.Hand;
+            this.plotView1.Size = new System.Drawing.Size(700, 400);
+            this.plotView1.TabIndex = 0;
+            this.plotView1.Text = "plotView1";
+            this.plotView1.ZoomHorizontalCursor = System.Windows.Forms.Cursors.SizeWE;
+            this.plotView1.ZoomRectangleCursor = System.Windows.Forms.Cursors.SizeNWSE;
+            this.plotView1.ZoomVerticalCursor = System.Windows.Forms.Cursors.SizeNS;
+            this.lblStatus.AutoSize = true;
+            this.lblStatus.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.lblStatus.Location = new System.Drawing.Point(12, 12);
+            this.lblStatus.Name = "lblStatus";
+            this.lblStatus.Size = new System.Drawing.Size(118, 19);
+            this.lblStatus.TabIndex = 1;
+            this.lblStatus.Text = "Статус: Ожидание";
+            this.lblCurrentValue1.AutoSize = true;
+            this.lblCurrentValue1.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblCurrentValue1.Location = new System.Drawing.Point(6, 19);
+            this.lblCurrentValue1.Name = "lblCurrentValue1";
+            this.lblCurrentValue1.Size = new System.Drawing.Size(85, 15);
+            this.lblCurrentValue1.TabIndex = 2;
+            this.lblCurrentValue1.Text = "ESP1: 0.00 V";
+            this.lblCurrentValue2.AutoSize = true;
+            this.lblCurrentValue2.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblCurrentValue2.Location = new System.Drawing.Point(6, 19);
+            this.lblCurrentValue2.Name = "lblCurrentValue2";
+            this.lblCurrentValue2.Size = new System.Drawing.Size(85, 15);
+            this.lblCurrentValue2.TabIndex = 3;
+            this.lblCurrentValue2.Text = "ESP2: 0.00 V";
+            this.btnStart.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnStart.Location = new System.Drawing.Point(718, 40);
+            this.btnStart.Name = "btnStart";
+            this.btnStart.Size = new System.Drawing.Size(150, 35);
+            this.btnStart.TabIndex = 4;
+            this.btnStart.Text = "Запуск";
+            this.btnStart.UseVisualStyleBackColor = true;
+            this.btnStart.Click += new System.EventHandler(this.btnStart_Click);
+            this.btnStop.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnStop.Enabled = false;
+            this.btnStop.Location = new System.Drawing.Point(718, 81);
+            this.btnStop.Name = "btnStop";
+            this.btnStop.Size = new System.Drawing.Size(150, 35);
+            this.btnStop.TabIndex = 5;
+            this.btnStop.Text = "Остановка";
+            this.btnStop.UseVisualStyleBackColor = true;
+            this.btnStop.Click += new System.EventHandler(this.btnStop_Click);
+            this.lstLog.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.lstLog.FormattingEnabled = true;
+            this.lstLog.ItemHeight = 15;
+            this.lstLog.Location = new System.Drawing.Point(718, 245);
+            this.lstLog.Name = "lstLog";
+            this.lstLog.Size = new System.Drawing.Size(250, 199);
+            this.lstLog.TabIndex = 6;
+            this.lblDataCount.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblDataCount.AutoSize = true;
+            this.lblDataCount.Location = new System.Drawing.Point(718, 130);
+            this.lblDataCount.Name = "lblDataCount";
+            this.lblDataCount.Size = new System.Drawing.Size(103, 15);
+            this.lblDataCount.TabIndex = 7;
+            this.lblDataCount.Text = "Получено: 0 точек";
+            this.lblMinValue1.AutoSize = true;
+            this.lblMinValue1.Font = new System.Drawing.Font("Segoe UI", 8F);
+            this.lblMinValue1.ForeColor = System.Drawing.Color.Blue;
+            this.lblMinValue1.Location = new System.Drawing.Point(6, 40);
+            this.lblMinValue1.Name = "lblMinValue1";
+            this.lblMinValue1.Size = new System.Drawing.Size(48, 13);
+            this.lblMinValue1.TabIndex = 8;
+            this.lblMinValue1.Text = "Min: 0.00";
+            this.lblMaxValue1.AutoSize = true;
+            this.lblMaxValue1.Font = new System.Drawing.Font("Segoe UI", 8F);
+            this.lblMaxValue1.ForeColor = System.Drawing.Color.Blue;
+            this.lblMaxValue1.Location = new System.Drawing.Point(6, 55);
+            this.lblMaxValue1.Name = "lblMaxValue1";
+            this.lblMaxValue1.Size = new System.Drawing.Size(51, 13);
+            this.lblMaxValue1.TabIndex = 9;
+            this.lblMaxValue1.Text = "Max: 0.00";
+            this.lblMinValue2.AutoSize = true;
+            this.lblMinValue2.Font = new System.Drawing.Font("Segoe UI", 8F);
+            this.lblMinValue2.ForeColor = System.Drawing.Color.Red;
+            this.lblMinValue2.Location = new System.Drawing.Point(6, 40);
+            this.lblMinValue2.Name = "lblMinValue2";
+            this.lblMinValue2.Size = new System.Drawing.Size(48, 13);
+            this.lblMinValue2.TabIndex = 10;
+            this.lblMinValue2.Text = "Min: 0.00";
+            this.lblMaxValue2.AutoSize = true;
+            this.lblMaxValue2.Font = new System.Drawing.Font("Segoe UI", 8F);
+            this.lblMaxValue2.ForeColor = System.Drawing.Color.Red;
+            this.lblMaxValue2.Location = new System.Drawing.Point(6, 55);
+            this.lblMaxValue2.Name = "lblMaxValue2";
+            this.lblMaxValue2.Size = new System.Drawing.Size(51, 13);
+            this.lblMaxValue2.TabIndex = 11;
+            this.lblMaxValue2.Text = "Max: 0.00";
+            this.groupBox1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.groupBox1.Controls.Add(this.lblCurrentValue1);
+            this.groupBox1.Controls.Add(this.lblMinValue1);
+            this.groupBox1.Controls.Add(this.lblMaxValue1);
+            this.groupBox1.Location = new System.Drawing.Point(718, 150);
+            this.groupBox1.Name = "groupBox1";
+            this.groupBox1.Size = new System.Drawing.Size(120, 75);
+            this.groupBox1.TabIndex = 12;
+            this.groupBox1.TabStop = false;
+            this.groupBox1.Text = "ESP32 #1 (Синус)";
+            this.groupBox2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.groupBox2.Controls.Add(this.lblCurrentValue2);
+            this.groupBox2.Controls.Add(this.lblMinValue2);
+            this.groupBox2.Controls.Add(this.lblMaxValue2);
+            this.groupBox2.Location = new System.Drawing.Point(848, 150);
+            this.groupBox2.Name = "groupBox2";
+            this.groupBox2.Size = new System.Drawing.Size(120, 75);
+            this.groupBox2.TabIndex = 13;
+            this.groupBox2.TabStop = false;
+            this.groupBox2.Text = "ESP32 #2 (Косинус)";
+            this.timerRender.Interval = 50;
+            this.timerRender.Tick += new System.EventHandler(this.timerRender_Tick);
+            this.btnSendCredentials.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnSendCredentials.Location = new System.Drawing.Point(718, 122);
+            this.btnSendCredentials.Name = "btnSendCredentials";
+            this.btnSendCredentials.Size = new System.Drawing.Size(150, 35);
+            this.btnSendCredentials.TabIndex = 14;
+            this.btnSendCredentials.Text = "Отправить WiFi данные";
+            this.btnSendCredentials.UseVisualStyleBackColor = true;
+            this.btnSendCredentials.Click += new System.EventHandler(this.btnSendCredentials_Click);
+            this.btnFindESP.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnFindESP.Location = new System.Drawing.Point(718, 163);
+            this.btnFindESP.Name = "btnFindESP";
+            this.btnFindESP.Size = new System.Drawing.Size(150, 35);
+            this.btnFindESP.TabIndex = 15;
+            this.btnFindESP.Text = "Найти ESP32";
+            this.btnFindESP.UseVisualStyleBackColor = true;
+            this.btnFindESP.Click += new System.EventHandler(this.btnFindESP_Click);
+            this.btnTestConnection.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnTestConnection.Location = new System.Drawing.Point(848, 122);
+            this.btnTestConnection.Name = "btnTestConnection";
+            this.btnTestConnection.Size = new System.Drawing.Size(120, 35);
+            this.btnTestConnection.TabIndex = 16;
+            this.btnTestConnection.Text = "Тест подключения";
+            this.btnTestConnection.UseVisualStyleBackColor = true;
+            this.btnTestConnection.Click += new System.EventHandler(this.btnTestConnection_Click);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Text = "Form1";
-        }
+            this.ClientSize = new System.Drawing.Size(984, 461);
+            this.Controls.Add(this.btnTestConnection);
+            this.Controls.Add(this.btnFindESP);
+            this.Controls.Add(this.btnSendCredentials);
+            this.Controls.Add(this.groupBox2);
+            this.Controls.Add(this.groupBox1);
+            this.Controls.Add(this.lblDataCount);
+            this.Controls.Add(this.lstLog);
+            this.Controls.Add(this.btnStop);
+            this.Controls.Add(this.btnStart);
+            this.Controls.Add(this.lblStatus);
+            this.Controls.Add(this.plotView1);
+            this.MinimumSize = new System.Drawing.Size(1000, 500);
+            this.Name = "Form1";
+            this.Text = "ESP32 Синусоидальные и косинусоидальные сигналы";
+            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Form1_FormClosing);
+            this.groupBox1.ResumeLayout(false);
+            this.groupBox1.PerformLayout();
+            this.groupBox2.ResumeLayout(false);
+            this.groupBox2.PerformLayout();
+            this.ResumeLayout(false);
+            this.PerformLayout();
 
-        #endregion
+        }
     }
 }
